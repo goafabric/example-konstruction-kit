@@ -4,16 +4,8 @@
 - oidc
 
 # quarkus agentic
-- tutorial
-- chatmem with REDIS, https://quarkus.io/quarkus-workshop-langchain4j/requirements/
-- vectorsearch port over
-- rag
-- guardrails
-- otel
-
-- kagent
+- graphrag neo4j
 
 # div
-- n8n, neo4j
-- Kafka Registry, Pact
 - AWS, Datalake
+- Apache Airflow + HBase, Cucumber
