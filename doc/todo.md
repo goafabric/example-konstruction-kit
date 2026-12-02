@@ -1,7 +1,5 @@
 # quarkus general
-- invoice redis cache
-- event websockets
-- oidc
+- redis cache, websocket, oidc
 
 # quarkus agentic
 - graphrag neo4j
