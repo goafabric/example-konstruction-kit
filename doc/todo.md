@@ -5,5 +5,6 @@
 - graphrag neo4j
 
 # div
-- AWS, Datalake
-- Apache Airflow + HBase, Cucumber
+- AWS
+- Datalake, Medallion, Apache Airflow,HBase
+- Cucumber
