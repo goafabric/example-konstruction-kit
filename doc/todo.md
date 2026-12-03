@@ -1,8 +1,10 @@
 # quarkus general
 - redis cache, websocket, oidc
 
-# quarkus agentic
+# quarkus 
+- 4.0
 - graphrag neo4j
+- RAG Merge und HITL Cleanup
 
 # div
 - AWS
