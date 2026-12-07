@@ -4,10 +4,6 @@
 # quarkus general
 - redis cache, websocket, oidc
 
-# quarkus agentic 
-- graphrag neo4j
-- RAG Merge und HITL Cleanup
-
 # div
-- Cucumber
+- Cucumber, Neo4j
 - AWS, GRPC, GO
