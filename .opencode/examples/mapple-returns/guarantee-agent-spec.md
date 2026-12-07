@@ -1,6 +1,6 @@
 #
 - please create a plan for the following scenario, if there is anything unclear please ask questions
-- a multi agent flow for a guarantee return process of damaged devices, for a fictional company "mapple" that orients itself to "apple"
+- a multi agent flow for a warranty return process of damaged devices, for a fictional company "mapple" that orients itself to "apple"
 - should be build for simple opencode agents.md files first, but later be portable to quarkus agentic
 - also create test data with 5 specific test return cases, please use simpsons characters with their typical character trades
 - should products of category "myphone" "mapbook (pro)" "mapple watch", you may for now create a fixed set of overall variations
@@ -12,9 +12,9 @@
 - validates if it contains a customer number
 - validates if it is a valid product
 - validates if it contains a hint how many months ago the product was bought
-- continues with guarantee agent if validation ok, otherwise skips it
+- continues with warranty agent if validation ok, otherwise skips it
 
-# guarantee agent
+# warranty agent
 - follows eu regulations for the most part
 - rejects any product return if it was bought more than 24 months ago
 - rejects any product return that clearly shows major damage by incident

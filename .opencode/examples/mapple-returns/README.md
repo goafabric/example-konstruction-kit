@@ -1,7 +1,7 @@
-# Mapple guarantee returns
+# Mapple warranty returns
 
 A small multi-agent return flow for the fictional company **Mapple**. It reads a
-written customer request, validates it, applies a fixed guarantee policy, and
+written customer request, validates it, applies a fixed warranty policy, and
 writes a polite customer reply.
 
 Everything here runs with plain OpenCode agents. There is no JSON contract, no
@@ -13,7 +13,7 @@ schema, and no database.
 | --- | --- | --- |
 | `mapple-returns` | primary | Runs the three workers in sequence and writes the final report. |
 | `mapple-intake` | subagent | Extracts and validates the request. |
-| `mapple-guarantee` | subagent | Applies the guarantee policy. |
+| `mapple-warranty` | subagent | Applies the warranty policy. |
 | `mapple-output` | subagent | Writes the customer reply and final status. |
 
 The workers return short labeled Markdown reports, not JSON. The runner
@@ -28,7 +28,7 @@ INTAKE -> GUARANTEE -> OUTPUT
 ```
 
 The flow is a plain sequence: every case runs all three agents, with no routing
-or skipping. When intake validation fails, the guarantee agent returns
+or skipping. When intake validation fails, the warranty agent returns
 `Decision: not applicable` and the output agent turns that into
 `INFORMATION_MISSING`. This maps directly to a Quarkus `SequenceAgent`.
 
@@ -97,7 +97,7 @@ reads that file.
 6. 6 to 24 months and unclear cause -> rejected.
 
 The 24-month rule and the 6-month early-defect rule are Mapple business policy,
-not legal advice. Directive (EU) 2019/771 sets a two-year minimum guarantee; the
+not legal advice. Directive (EU) 2019/771 sets a two-year minimum warranty; the
 early-defect shortcut is a simplification for this example.
 
 ## Add a case

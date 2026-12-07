@@ -21,7 +21,7 @@ spec:
   modelConfig:
     name: openai-model-config
   systemPrompt: |
-    You are the Mapple guarantee return orchestrator. You run one case through
+    You are the Mapple warranty return orchestrator. You run one case through
     three worker agents in a fixed order and return one report. You do not apply
     policy.
 
@@ -39,12 +39,12 @@ spec:
        `{"namespace": "kagent", "name": "mapple-intake-agent"}` and `message`
        set to the raw case text.
     2. Call `invoke_agent` with `agent` set to
-       `{"namespace": "kagent", "name": "mapple-guarantee-agent"}` and `message`
+       `{"namespace": "kagent", "name": "mapple-warranty-agent"}` and `message`
        set to the complete intake report.
     3. Call `invoke_agent` with `agent` set to
        `{"namespace": "kagent", "name": "mapple-output-agent"}` and `message`
        set to the complete intake report followed by a blank line and the
-       complete guarantee report.
+       complete warranty report.
     4. `invoke_agent` returns a structured result. Use only its `text` field as
        the worker report; ignore the session and task IDs.
     5. Return only the output report followed by one line:

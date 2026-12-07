@@ -1,15 +1,15 @@
-# Mapple Guarantee Return Flow — Implementation Plan
+# Mapple Warranty Return Flow — Implementation Plan
 
 Status: draft for review
-Source brief: `.opencode/examples/mapple-returns/guarantee-agent-spec.md`
+Source brief: `.opencode/examples/mapple-returns/warranty-agent-spec.md`
 
 ## 1. Goal
 
-Build a small, deterministic multi-agent flow that processes written guarantee
+Build a small, deterministic multi-agent flow that processes written warranty
 return requests for the fictional company **Mapple**:
 
 1. **Intake agent** extracts and validates the request.
-2. **Guarantee agent** applies a fixed policy and decides accept/reject.
+2. **Warranty agent** applies a fixed policy and decides accept/reject.
 3. **Output agent** writes the customer reply and final status.
 
 The first iteration must run with plain OpenCode agent Markdown files. OpenCode is
@@ -46,7 +46,7 @@ to change before implementation.
 | 24-month rule | A purchase **older than 24 months** is rejected. Exactly 24 months is still inside the window. |
 | Incident precedence | Clear incident/major damage is rejected even when the purchase is younger than 6 months. |
 | Validation failure | The intake agent reports **all** problems at once, not just the first one. |
-| Legal framing | The 6-month rule is a **Mapple business simplification**, not a quote of current EU law. Directive (EU) 2019/771 sets a 2-year minimum guarantee; the burden-of-proof period is 1 year (2 years in some member states). |
+| Legal framing | The 6-month rule is a **Mapple business simplification**, not a quote of current EU law. Directive (EU) 2019/771 sets a 2-year minimum warranty; the burden-of-proof period is 1 year (2 years in some member states). |
 | File locations | Plan and spec in `.opencode/examples/mapple-returns/`, agents in `.opencode/agents/`, test assets and run reports in `.opencode/examples/mapple-returns/`. |
 
 ## 3. Architecture
@@ -57,11 +57,11 @@ to change before implementation.
 | --- | --- | --- | --- |
 | `mapple-returns` | primary | Runs the workers in a fixed sequence, passes text between them, writes the result report, prints a summary. | read, write, task |
 | `mapple-intake` | subagent | Extracts fields and validates customer number, product, and purchase age. Returns a labeled report. | read |
-| `mapple-guarantee` | subagent | Applies the guarantee policy to the intake report. Returns a labeled report. | none |
+| `mapple-warranty` | subagent | Applies the warranty policy to the intake report. Returns a labeled report. | none |
 | `mapple-output` | subagent | Writes the polite customer reply and maps the decision to the final status. Returns a labeled report. | none |
 
 The three workers are deliberately **pure text transformers**. The intake worker
-reads the catalog file; the guarantee and output workers receive everything they
+reads the catalog file; the warranty and output workers receive everything they
 need in the prompt. None of them call other agents. Each returns a short report
 with fixed labels. The runner passes each report to the next worker unchanged
 and reads only the output labels (`Status:`, `Reason:`, `Customer:`, `Product:`)
@@ -75,7 +75,7 @@ START -> INTAKE -> GUARANTEE -> OUTPUT -> END
 ```
 
 The flow has no branches and skips nothing. When intake validation fails, the
-guarantee worker returns `Decision: not applicable` and the output worker maps
+warranty worker returns `Decision: not applicable` and the output worker maps
 that to `INFORMATION_MISSING`. This is exactly the shape a Quarkus
 `SequenceAgent` needs.
 
@@ -83,8 +83,8 @@ that to `INFORMATION_MISSING`. This is exactly the shape a Quarkus
 
 1. Read the case file given by the user.
 2. Call `mapple-intake` with the raw request text.
-3. Call `mapple-guarantee` with the intake report.
-4. Call `mapple-output` with both the intake and guarantee reports.
+3. Call `mapple-warranty` with the intake report.
+4. Call `mapple-output` with both the intake and warranty reports.
 5. Write `.opencode/examples/mapple-returns/results/<caseId>.md` and print a
    short summary.
 
@@ -133,11 +133,11 @@ Intake rules:
 - Purchase age must be explicit ("3 months ago", "30 months ago") or derivable
   from an explicit purchase date. The agent must not invent an age.
 - The agent extracts damage wording but does **not** decide whether it is an
-  incident. `Incident mentioned` is only a hint for the guarantee agent.
+  incident. `Incident mentioned` is only a hint for the warranty agent.
 - Report every problem in the single `Issues:` line, separated by commas.
 - Never fabricate a customer number, SKU, or age. Use `not provided`.
 
-### 4.2 Guarantee report
+### 4.2 Warranty report
 
 ```text
 Decision: accepted
@@ -183,20 +183,20 @@ Customer-visible statuses:
 | Status | Trigger |
 | --- | --- |
 | `INFORMATION_MISSING` | Intake could not validate; ask for the missing information. |
-| `REJECTED` | Guarantee rejected; state the reason politely. |
-| `ACCEPTED` | Guarantee accepted; explain next steps. |
+| `REJECTED` | Warranty rejected; state the reason politely. |
+| `ACCEPTED` | Warranty accepted; explain next steps. |
 
-The output agent must never contradict the guarantee decision. It may soften
+The output agent must never contradict the warranty decision. It may soften
 wording, but not change status or reason code.
 
 The final report is a readable artifact, not a contract for Quarkus. Quarkus
 will define its own request and response model when it takes over.
 
-## 5. Guarantee policy
+## 5. Warranty policy
 
 Precedence order (first match wins):
 
-1. **Validation failed** → no guarantee decision; output asks for the missing
+1. **Validation failed** → no warranty decision; output asks for the missing
    information.
 2. **Age > 24 months** → `REJECTED / OUT_OF_WARRANTY`.
 3. **Clear incident or major damage** → `REJECTED / INCIDENT_DAMAGE`.
@@ -219,7 +219,7 @@ Production-defect indicators:
 - Charging port failure without impact or liquid.
 - Overheating or unexpected shutdowns without misuse.
 
-If the text contains both, the guarantee agent explains which signal dominated
+If the text contains both, the warranty agent explains which signal dominated
 and why. Ambiguity is resolved conservatively in the 6–24 month window.
 
 ## 6. Product catalog (fixed, 9 variations)
@@ -288,7 +288,7 @@ never sees them.
 - Expected: `INFORMATION_MISSING`, issues
   `MISSING_CUSTOMER_NUMBER`, `UNKNOWN_PRODUCT`, `MISSING_PURCHASE_AGE`.
 - Purpose: proves that the intake agent reports all problems at once and that
-  the guarantee agent returns `Decision: not applicable`.
+  the warranty agent returns `Decision: not applicable`.
 
 The full request texts will be written verbatim into the case files so the intake
 agent has to extract the fields rather than read structured values.
@@ -300,14 +300,14 @@ agent has to extract the fields rather than read structured values.
   agents/
     mapple-returns.md                # primary sequence runner
     mapple-intake.md                 # subagent
-    mapple-guarantee.md              # subagent
+    mapple-warranty.md              # subagent
     mapple-output.md                 # subagent
   commands/
     mapple-return.md                 # optional: run one case file
   examples/mapple-returns/
     README.md                        # how to run and what to expect
-    guarantee-agent-spec.md          # original brief
-    guarantee-agent-plan.md          # this plan
+    warranty-agent-spec.md          # original brief
+    warranty-agent-plan.md          # this plan
     catalog/
       products.md                    # 9 fixed variations
     testdata/
@@ -331,7 +331,7 @@ easy to try in OpenCode without adding top-level folders.
 - Agent files use simple V2 frontmatter: `description` and `mode` only. No custom
   permissions.
 - The intake worker reads `.opencode/examples/mapple-returns/catalog/products.md`
-  before validating. The guarantee and output workers only transform their
+  before validating. The warranty and output workers only transform their
   prompt text.
 - The runner invokes workers with OpenCode's `subagent` tool and
   `agent: mapple-intake`, etc., in a fixed order.
@@ -381,7 +381,7 @@ Deliverable: agreed scope, assumptions, policy, catalog, and test cases.
 
 - Write the 3 worker agents with policy and labeled Markdown output. The intake
   agent reads the catalog file.
-- Write the primary runner as a fixed intake -> guarantee -> output sequence
+- Write the primary runner as a fixed intake -> warranty -> output sequence
   with report writing.
 - Add the optional command and `run-cases.sh`.
 
@@ -389,7 +389,7 @@ Deliverable: agreed scope, assumptions, policy, catalog, and test cases.
 
 - For now, run 2 of the 5 cases: one success path and one validation-failure
   path.
-- Verify status, reason, and that the guarantee agent returns
+- Verify status, reason, and that the warranty agent returns
   `Decision: not applicable` when validation fails.
 - Tune prompts only where a case fails; do not add new features.
 - Keep sample reports for regression comparison.
@@ -403,7 +403,7 @@ Deliverable: agreed scope, assumptions, policy, catalog, and test cases.
 ## 12. Acceptance criteria
 
 - 5/5 cases return the expected status and reason.
-- Case 5 lists all three validation issues and the guarantee agent returns
+- Case 5 lists all three validation issues and the warranty agent returns
   `Decision: not applicable`.
 - Worker reports contain the expected labels (`Validation:`, `Decision:`,
   `Status:`) and are easy to read.
@@ -413,7 +413,7 @@ Deliverable: agreed scope, assumptions, policy, catalog, and test cases.
   as multiple short paragraphs.
 - The result file contains the status fields and the customer reply, with no
   agent trace.
-- Only the intake worker uses a tool (`read` for the catalog); guarantee and
+- Only the intake worker uses a tool (`read` for the catalog); warranty and
   output only transform text.
 - A reader can follow `README.md` and reproduce the run.
 

@@ -19,4 +19,4 @@ The intake report should list all three issues in one line:
 Issues: MISSING_CUSTOMER_NUMBER, UNKNOWN_PRODUCT, MISSING_PURCHASE_AGE
 ```
 
-The guarantee agent returns `Decision: not applicable` for this case.
+The warranty agent returns `Decision: not applicable` for this case.

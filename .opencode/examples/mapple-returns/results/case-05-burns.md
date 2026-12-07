@@ -6,7 +6,7 @@ Product: not found in catalog
 Customer reply:
 Dear Montgomery Burns,
 
-Thank you for contacting us about your guarantee claim. We would like to
+Thank you for contacting us about your warranty claim. We would like to
 help you, but we are unable to review the request yet because some
 details are missing from your message.
 
