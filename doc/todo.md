@@ -1,12 +1,13 @@
+# data
+- Datalake, Medallion, Apache Airflow,HBase
+
 # quarkus general
 - redis cache, websocket, oidc
 
-# quarkus 
-- 4.0
+# quarkus agentic 
 - graphrag neo4j
 - RAG Merge und HITL Cleanup
 
 # div
-- AWS
-- Datalake, Medallion, Apache Airflow,HBase
 - Cucumber
+- AWS, GRPC, GO
