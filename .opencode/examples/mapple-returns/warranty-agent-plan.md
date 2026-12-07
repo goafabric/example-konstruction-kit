@@ -71,7 +71,7 @@ objects if it needs to.
 ### 3.2 Sequence
 
 ```text
-START -> INTAKE -> GUARANTEE -> OUTPUT -> END
+START -> INTAKE -> WARRANTY -> OUTPUT -> END
 ```
 
 The flow has no branches and skips nothing. When intake validation fails, the

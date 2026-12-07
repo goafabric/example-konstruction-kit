@@ -24,7 +24,7 @@ when writing the final report. The intake agent reads the product catalog from
 ## Flow
 
 ```text
-INTAKE -> GUARANTEE -> OUTPUT
+INTAKE -> WARRANTY -> OUTPUT
 ```
 
 The flow is a plain sequence: every case runs all three agents, with no routing
