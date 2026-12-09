@@ -8,6 +8,7 @@
 # cloud
 - AWS Floci + Dashboard
 - Openshift
+- kiac
 
 # div
 - Cucumber, Neo4j
