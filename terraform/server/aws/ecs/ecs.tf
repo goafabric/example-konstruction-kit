@@ -1,7 +1,7 @@
 locals {
   cluster_name = "construction-kit"
   service_name = "callee-service"
-  app_image    = "goafabric/callee-service-quarkus:4.0.1-SNAPSHOT"
+  app_image    = "goafabric/callee-service-quarkus:3.35.4"
 
   # The image is built for arm64 only, and only exports the HTTP port (50900).
   # Its gRPC server runs on 50901 without being published - see readme.md.
