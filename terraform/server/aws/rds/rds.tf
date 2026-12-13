@@ -48,5 +48,31 @@ resource "aws_security_group" "postgres" {
   }
 }
 
+# Consumed by ../ecs/person.tf through terraform_remote_state.
+output "db_host" {
+  description = "Hostname advertised by the RDS instance"
+  value       = aws_db_instance.my_postgres.address
+}
+
+output "db_port" {
+  description = "Port to connect to (floci's proxy port, not the postgres port)"
+  value       = aws_db_instance.my_postgres.port
+}
+
+output "db_name" {
+  description = "Initial database name"
+  value       = aws_db_instance.my_postgres.db_name
+}
+
+output "db_username" {
+  description = "Master user"
+  value       = aws_db_instance.my_postgres.username
+}
+
+output "db_password" {
+  description = "Master password (local test password from rds.tf)"
+  value       = local.db_password
+}
+
 
 # aws rds describe-db-instances --query 'DBInstances[].{name:DBInstanceIdentifier,port:Endpoint.Port,status:DBInstanceStatus}' --output table
