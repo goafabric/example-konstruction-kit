@@ -105,32 +105,6 @@ resource "aws_ecs_service" "callee" {
   }
 }
 
-# There is no Terraform data source for ECS task ARNs, so the wait above is the
-# only signal that the container is actually serving. Curl once to be sure.
-resource "terraform_data" "callee_health" {
-  depends_on = [aws_ecs_service.callee]
-
-  provisioner "local-exec" {
-    command = "curl --silent --show-error --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:${local.host_port}/actuator/health && echo"
-  }
-}
-
-output "url" {
-  value       = "http://localhost:${local.host_port}"
-  description = "The callee service on the local Docker host"
-}
-
-output "health_url" {
-  value = "http://localhost:${local.host_port}/actuator/health"
-}
-
-output "cluster_name" {
-  value = aws_ecs_cluster.main.name
-}
-
-output "task_definition_arn" {
-  value = aws_ecs_task_definition.callee.arn
-}
 
 output "task_arn_command" {
   description = "Prints the running task ARN, e.g. for aws ecs execute-command"
