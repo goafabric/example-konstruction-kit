@@ -1,3 +1,8 @@
+locals {
+  db_username   = "postgres"
+  db_password   = "postgres"
+}
+
 terraform {
   required_providers {
     aws = {
@@ -16,17 +21,18 @@ resource "aws_db_instance" "my_postgres" {
   identifier        = "my-postgres"
   engine            = "postgres"
   engine_version    = "16"
-  instance_class    = "db.t3.micro"
+  instance_class    = "db.t4g.medium"
   allocated_storage = 20
   
 
   db_name  = "testdb"
-  username = "postgres"
-  password = "ChangeMe123456!"
+  username = local.db_username
+  password = local.db_password
 
   publicly_accessible    = true
   skip_final_snapshot    = true
   deletion_protection    = false
+  apply_immediately = true
 
   vpc_security_group_ids = [aws_security_group.postgres.id]
 }
@@ -41,3 +47,6 @@ resource "aws_security_group" "postgres" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+
+# aws rds describe-db-instances --query 'DBInstances[].{name:DBInstanceIdentifier,port:Endpoint.Port,status:DBInstanceStatus}' --output table
