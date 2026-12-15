@@ -1,3 +1,6 @@
+# learnings
+- Kafka, Spring AOP, Hash, Java, DB Index, AWS
+
 # quarkus general
 - redis cache, websocket, oidc
 
@@ -12,4 +15,3 @@
 
 # div
 - Cucumber, Neo4j
-- AWS, GRPC, GO
